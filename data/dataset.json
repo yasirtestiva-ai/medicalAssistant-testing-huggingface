@@ -1,0 +1,20 @@
+[
+  {
+    "vars": {
+      "user_input": "What are the symptoms of diabetes?",
+      "reference": "Common symptoms of diabetes include increased thirst, frequent urination, unexplained weight loss, fatigue, blurred vision, slow-healing sores, and frequent infections. Type 1 diabetes symptoms may appear suddenly, while Type 2 diabetes symptoms develop gradually over time."
+    }
+  },
+  {
+    "vars": {
+      "user_input": "How can I lower my blood pressure naturally?",
+      "reference": "Natural ways to lower blood pressure include maintaining a healthy weight, exercising regularly, eating a diet rich in fruits and vegetables, reducing sodium intake, limiting alcohol consumption, managing stress through relaxation techniques, getting adequate sleep, and avoiding tobacco use."
+    }
+  },
+  {
+    "vars": {
+      "user_input": "What is the difference between a heart attack and cardiac arrest?",
+      "reference": "A heart attack occurs when blood flow to part of the heart is blocked, usually by a blood clot, causing heart muscle damage. Cardiac arrest happens when the heart suddenly stops beating effectively, often due to electrical problems. Heart attack patients are usually conscious, while cardiac arrest patients lose consciousness immediately."
+    }
+  }
+]

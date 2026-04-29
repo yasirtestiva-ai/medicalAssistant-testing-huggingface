@@ -1,0 +1,7 @@
+ragas
+langchain-openai
+datasets
+requests
+python-dotenv
+openpyxl
+

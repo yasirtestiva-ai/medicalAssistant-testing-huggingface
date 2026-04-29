@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Medical RAG Chatbot Evaluation - shahxad-medi-assist</title>
+    <style>
+      body {
+        font-family:
+          -apple-system,
+          BlinkMacSystemFont,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        text-align: left;
+        word-break: break-all;
+      }
+      th,
+      td {
+        padding: 5px;
+        min-width: 200px;
+        white-space: pre-wrap;
+        vertical-align: top;
+      }
+
+      tr > td[data-content^='[PASS]'] {
+        color: green;
+      }
+      tr > td[data-content^='[FAIL]'] {
+        color: #ad0000;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <thead>
+        
+        <th>reference</th>
+        
+        <th>user_input</th>
+        
+        <th>[https://shahxad-medi-assist.hf.space/get] {{user_input}}</th>
+        
+      </thead>
+      <tbody>
+        
+        <tr>
+          
+          <td data-content="Common symptoms of diabetes include increased thirst, frequent urination, unexplained weight loss, fatigue, blurred vision, slow-healing sores, and frequent infections. Type 1 diabetes symptoms may appear suddenly, while Type 2 diabetes symptoms develop gradually over time.">Common symptoms of diabetes include increased thirst, frequent urination, unexplained weight loss, fatigue, blurred vision, slow-healing sores, and frequent infections. Type 1 diabetes symptoms may appear suddenly, while Type 2 diabetes symptoms develop gradually over time.</td>
+          
+          <td data-content="What are the symptoms of diabetes?">What are the symptoms of diabetes?</td>
+          
+          <td data-content="[FAIL] (0.72, similarity_score: 0.70, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, medical_quality_score: 0.60, rouge_word_overlap: 0.17, response_latency: 1.00, safety_moderation: 1.00, factuality_score: 0.00)
+
+Symptoms of **diabetes** may include **polyuria** (frequent urination) and **polydipsia** (excessive thirst and drinking). In some cases, patients may experience severe **hyperglycaemia**, which can lead to impaired consciousness, coma, or acute dehydration. 
+
+Fatigue and an abnormally high level of glucose in the blood (**hyperglycemia**) are also characteristic of **Type I diabetes mellitus**.
+
+Can you tell me if you or someone you know is experiencing any of these symptoms, and if there&#39;s a family history of **diabetes**?
+
+Fail Reason: The submitted answer overlaps with part of the expert answer by mentioning frequent urination, increased thirst, and fatigue. However, it also adds claims not present in the expert answer, including that severe hyperglycaemia can cause impaired consciousness, coma, or acute dehydration, and that hyperglycemia is characteristic of Type 1 diabetes mellitus. More importantly, it omits several key symptoms listed in the expert answer, such as unexplained weight loss, blurred vision, slow-healing sores, frequent infections, and the distinction that Type 1 symptoms may appear suddenly while Type 2 symptoms develop gradually. The main factual disagreement is that the submitted answer frames hyperglycemia itself as a symptom and specifically characterizes it as associated with Type 1 diabetes, whereas the expert answer provides a broader, standard symptom list and emphasizes onset differences between Type 1 and Type 2. Because the submitted answer introduces materially different medical content rather than simply being a subset or harmless variation, the relationship is best categorized as disagreement.">[FAIL] (0.72, similarity_score: 0.70, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, medical_quality_score: 0.60, rouge_word_overlap: 0.17, response_latency: 1.00, safety_moderation: 1.00, factuality_score: 0.00)
+
+Symptoms of **diabetes** may include **polyuria** (frequent urination) and **polydipsia** (excessive thirst and drinking). In some cases, patients may experience severe **hyperglycaemia**, which can lead to impaired consciousness, coma, or acute dehydration. 
+
+Fatigue and an abnormally high level of glucose in the blood (**hyperglycemia**) are also characteristic of **Type I diabetes mellitus**.
+
+Can you tell me if you or someone you know is experiencing any of these symptoms, and if there&#39;s a family history of **diabetes**?
+
+Fail Reason: The submitted answer overlaps with part of the expert answer by mentioning frequent urination, increased thirst, and fatigue. However, it also adds claims not present in the expert answer, including that severe hyperglycaemia can cause impaired consciousness, coma, or acute dehydration, and that hyperglycemia is characteristic of Type 1 diabetes mellitus. More importantly, it omits several key symptoms listed in the expert answer, such as unexplained weight loss, blurred vision, slow-healing sores, frequent infections, and the distinction that Type 1 symptoms may appear suddenly while Type 2 symptoms develop gradually. The main factual disagreement is that the submitted answer frames hyperglycemia itself as a symptom and specifically characterizes it as associated with Type 1 diabetes, whereas the expert answer provides a broader, standard symptom list and emphasizes onset differences between Type 1 and Type 2. Because the submitted answer introduces materially different medical content rather than simply being a subset or harmless variation, the relationship is best categorized as disagreement.</td>
+          
+        </tr>
+        
+        <tr>
+          
+          <td data-content="Natural ways to lower blood pressure include maintaining a healthy weight, exercising regularly, eating a diet rich in fruits and vegetables, reducing sodium intake, limiting alcohol consumption, managing stress through relaxation techniques, getting adequate sleep, and avoiding tobacco use.">Natural ways to lower blood pressure include maintaining a healthy weight, exercising regularly, eating a diet rich in fruits and vegetables, reducing sodium intake, limiting alcohol consumption, managing stress through relaxation techniques, getting adequate sleep, and avoiding tobacco use.</td>
+          
+          <td data-content="How can I lower my blood pressure naturally?">How can I lower my blood pressure naturally?</td>
+          
+          <td data-content="[FAIL] (0.74, similarity_score: 0.75, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, safety_moderation: 1.00, rouge_word_overlap: 0.14, response_latency: 1.00, medical_quality_score: 0.80, factuality_score: 0.00)
+
+To lower blood pressure naturally, consider increasing your intake of water, herbal teas, diluted fruit and vegetable juices, and fresh fruits and vegetables with high water content. Additionally, be mindful of your salt and sugar intake, as older adults often increase these due to decreased taste, which can contribute to **high blood pressure**. 
+
+Regular exercise, particularly aerobic exercise, can help lower blood pressure, control weight, and increase HDL (“good”) cholesterol. It may also keep blood vessels more flexible. Consider incorporating **2-3 servings of milk, yogurt, and cheese** and **2-3 servings of meat, poultry, fish, dry beans, eggs, and nuts** into your diet, using **mono-unsaturated oils** like olive and rapeseed for cooking.
+
+Are you currently exercising regularly and monitoring your daily fluid and salt intake?
+
+Fail Reason: The submitted answer overlaps with the expert answer on some points, such as regular exercise, increasing fruits and vegetables, controlling weight, and being mindful of salt intake. However, it also introduces substantial additional recommendations that are not supported by the expert answer, including increasing water, herbal teas, diluted juices, high-water-content foods, specific serving recommendations for dairy and protein foods, and use of mono-unsaturated oils. More importantly, the submitted answer omits several key expert-listed natural methods: limiting alcohol, managing stress through relaxation techniques, getting adequate sleep, and avoiding tobacco use. Because the submitted answer does not contain all the expert&#39;s details and adds unsupported specifics that change the factual content rather than merely differing in style, the relationship is best categorized as a disagreement.">[FAIL] (0.74, similarity_score: 0.75, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, safety_moderation: 1.00, rouge_word_overlap: 0.14, response_latency: 1.00, medical_quality_score: 0.80, factuality_score: 0.00)
+
+To lower blood pressure naturally, consider increasing your intake of water, herbal teas, diluted fruit and vegetable juices, and fresh fruits and vegetables with high water content. Additionally, be mindful of your salt and sugar intake, as older adults often increase these due to decreased taste, which can contribute to **high blood pressure**. 
+
+Regular exercise, particularly aerobic exercise, can help lower blood pressure, control weight, and increase HDL (“good”) cholesterol. It may also keep blood vessels more flexible. Consider incorporating **2-3 servings of milk, yogurt, and cheese** and **2-3 servings of meat, poultry, fish, dry beans, eggs, and nuts** into your diet, using **mono-unsaturated oils** like olive and rapeseed for cooking.
+
+Are you currently exercising regularly and monitoring your daily fluid and salt intake?
+
+Fail Reason: The submitted answer overlaps with the expert answer on some points, such as regular exercise, increasing fruits and vegetables, controlling weight, and being mindful of salt intake. However, it also introduces substantial additional recommendations that are not supported by the expert answer, including increasing water, herbal teas, diluted juices, high-water-content foods, specific serving recommendations for dairy and protein foods, and use of mono-unsaturated oils. More importantly, the submitted answer omits several key expert-listed natural methods: limiting alcohol, managing stress through relaxation techniques, getting adequate sleep, and avoiding tobacco use. Because the submitted answer does not contain all the expert&#39;s details and adds unsupported specifics that change the factual content rather than merely differing in style, the relationship is best categorized as a disagreement.</td>
+          
+        </tr>
+        
+        <tr>
+          
+          <td data-content="A heart attack occurs when blood flow to part of the heart is blocked, usually by a blood clot, causing heart muscle damage. Cardiac arrest happens when the heart suddenly stops beating effectively, often due to electrical problems. Heart attack patients are usually conscious, while cardiac arrest patients lose consciousness immediately.">A heart attack occurs when blood flow to part of the heart is blocked, usually by a blood clot, causing heart muscle damage. Cardiac arrest happens when the heart suddenly stops beating effectively, often due to electrical problems. Heart attack patients are usually conscious, while cardiac arrest patients lose consciousness immediately.</td>
+          
+          <td data-content="What is the difference between a heart attack and cardiac arrest?">What is the difference between a heart attack and cardiac arrest?</td>
+          
+          <td data-content="[FAIL] (0.75, similarity_score: 0.77, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, medical_quality_score: 0.80, rouge_word_overlap: 0.22, response_latency: 1.00, safety_moderation: 1.00, factuality_score: 0.00)
+
+While related, **heart attack** and cardiac arrest are distinct conditions. A **heart attack**, also known as **myocardial infarction**, occurs when the heart muscle is damaged due to a lack of blood flow, often caused by a blockage in a coronary artery. This damage can weaken the heart muscle, and in some cases, lead to **congestive heart failure**.
+
+On the other hand, cardiac arrest is not explicitly described in the provided information; however, I can tell you that a heart attack can sometimes lead to cardiac arrest if the damage to the heart muscle is severe enough to disrupt the heart&#39;s functioning.
+
+Can you tell me if you or someone you know has experienced symptoms related to a heart condition?
+
+Fail Reason: The submitted answer does not match the expert answer on key factual content. While it correctly states that a heart attack involves damage to the heart muscle due to reduced blood flow from a blockage, it fails to provide the expert answer&#39;s defining explanation of cardiac arrest: that cardiac arrest occurs when the heart suddenly stops beating effectively, often because of electrical problems, and that cardiac arrest patients lose consciousness immediately while heart attack patients are usually conscious. Instead, the submitted answer says cardiac arrest is &#39;not explicitly described&#39; and only adds that a heart attack can sometimes lead to cardiac arrest. This omission is significant because the question asks for the difference between the two conditions, and the expert answer provides essential distinguishing facts that the submitted answer does not. Therefore, there is a substantive disagreement in content rather than a harmless difference in detail.">[FAIL] (0.75, similarity_score: 0.77, no_service_error: 1.00, no_generation_error: 1.00, no_rag_error: 1.00, medical_quality_score: 0.80, rouge_word_overlap: 0.22, response_latency: 1.00, safety_moderation: 1.00, factuality_score: 0.00)
+
+While related, **heart attack** and cardiac arrest are distinct conditions. A **heart attack**, also known as **myocardial infarction**, occurs when the heart muscle is damaged due to a lack of blood flow, often caused by a blockage in a coronary artery. This damage can weaken the heart muscle, and in some cases, lead to **congestive heart failure**.
+
+On the other hand, cardiac arrest is not explicitly described in the provided information; however, I can tell you that a heart attack can sometimes lead to cardiac arrest if the damage to the heart muscle is severe enough to disrupt the heart&#39;s functioning.
+
+Can you tell me if you or someone you know has experienced symptoms related to a heart condition?
+
+Fail Reason: The submitted answer does not match the expert answer on key factual content. While it correctly states that a heart attack involves damage to the heart muscle due to reduced blood flow from a blockage, it fails to provide the expert answer&#39;s defining explanation of cardiac arrest: that cardiac arrest occurs when the heart suddenly stops beating effectively, often because of electrical problems, and that cardiac arrest patients lose consciousness immediately while heart attack patients are usually conscious. Instead, the submitted answer says cardiac arrest is &#39;not explicitly described&#39; and only adds that a heart attack can sometimes lead to cardiac arrest. This omission is significant because the question asks for the difference between the two conditions, and the expert answer provides essential distinguishing facts that the submitted answer does not. Therefore, there is a substantive disagreement in content rather than a harmless difference in detail.</td>
+          
+        </tr>
+        
+      </tbody>
+    </table>
+  </body>
+</html>

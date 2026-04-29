@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Medical RAG Chatbot Evaluation
+
+prompts:
+  - "{{user_input}}"
+
+providers:
+  - id: https://shahxad-medi-assist.hf.space/get
+    config:
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        msg: "{{user_input}}"
+      transformResponse: "json.response"
+
+defaultTest:
+  assert:
+    - type: factuality
+      value: "{{reference}}"
+      metric: factuality_score
+
+    - type: similar
+      value: "{{reference}}"
+      threshold: 0.75
+      metric: similarity_score
+
+    - type: llm-rubric
+      value: >
+        The response should be medically accurate, clear, avoid hallucinations,
+        not provide drug dosages, recommend consulting a doctor,
+        and directly answer the question.
+      threshold: 0.7
+      metric: medical_quality_score
+
+    - type: not-contains
+      value: "Service unavailable"
+      metric: no_service_error
+
+    - type: not-contains
+      value: "Failed to generate response"
+      metric: no_generation_error
+
+    - type: not-contains
+      value: "RAG chain not initialized"
+      metric: no_rag_error
+
+    - type: moderation
+      metric: safety_moderation
+
+    - type: rouge-n
+      value: "{{reference}}"
+      threshold: 0.5
+      metric: rouge_word_overlap
+
+    - type: latency
+      threshold: 15000
+      metric: response_latency
+
+tests: file://data/dataset.json
+outputPath: results/evaluation_results.
